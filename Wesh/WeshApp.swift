@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct WeshApp: App {
+    @StateObject private var store = BottleStore()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
+                .environmentObject(store) //accessible for all views
         }
     }
 }
